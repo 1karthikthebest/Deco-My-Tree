@@ -1,0 +1,1208 @@
+
+/* =========================================
+   DECORATE MY TREE
+========================================= */
+
+:root {
+    --bg: #07111c;
+    --bg-light: #102333;
+    --gold: #e9c58b;
+    --gold-light: #ffe5b4;
+    --cream: #fff4df;
+    --muted: #aab5c0;
+    --red: #bd2935;
+    --border: rgba(233,197,139,.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 75% 35%, #18313b66, transparent 45%),
+        linear-gradient(135deg, #050d17, #0b1926 55%, #07111c);
+}
+
+/* =========================================
+   SNOW
+========================================= */
+
+#snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    text-shadow: 0 0 9px white;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate(35px, 105vh);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   HOMEPAGE NAVBAR
+========================================= */
+
+.navbar {
+    height: 90px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
+    z-index: 20;
+
+    border-bottom: 1px solid #ffffff0c;
+    background: #040d17a8;
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: white;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.brand b {
+    color: var(--gold-light);
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.brand-icon {
+    font-size: 38px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 38px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 10px 0;
+    color: #c6cbd1;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold-light);
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.nav-cta {
+    padding: 13px 23px;
+    border-radius: 40px;
+
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+
+    border: 1px solid #e65b5e;
+    background: linear-gradient(135deg, #d13a3e, #921b27);
+
+    box-shadow: 0 6px 25px #aa1e2a33;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #dc2d3755;
+}
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.hero {
+    min-height: 650px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 40px 8%;
+}
+
+.hero-copy {
+    width: 50%;
+    max-width: 620px;
+    position: relative;
+    z-index: 5;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.hero-copy > .eyebrow {
+    margin-bottom: 28px;
+}
+
+.hero-copy > .eyebrow span {
+    width: 25px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(70px, 7vw, 105px);
+    line-height: .87;
+    letter-spacing: -2px;
+    font-weight: 600;
+}
+
+.hero h1 em {
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 190px;
+    margin: 28px 0 22px;
+
+    color: var(--gold);
+}
+
+.gold-divider span {
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-description {
+    color: #b9c2cc;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.primary-btn,
+.secondary-btn,
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 40px;
+    transition: .3s;
+}
+
+.primary-btn,
+.primary-button {
+    padding: 16px 25px;
+    color: white;
+    background: linear-gradient(135deg, #d43b40, #961a27);
+    border: 1px solid #ed6a67;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 30px #b4212d33;
+}
+
+.primary-btn:hover,
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #d22d3755;
+}
+
+.arrow {
+    font-size: 20px;
+}
+
+.secondary-btn,
+.secondary-button {
+    padding: 15px 22px;
+    color: var(--gold-light);
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.secondary-btn:hover,
+.secondary-button:hover {
+    background: #e9c58b15;
+    border-color: var(--gold);
+}
+
+.hero-note {
+    margin-top: 30px;
+    color: #8995a1;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.note-star {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+/* =========================================
+   HOMEPAGE DECORATED TREE - TREE2.PNG
+========================================= */
+
+.tree-display {
+    position: absolute;
+    right: 2%;
+    top: 0;
+
+    width: 53%;
+    height: 650px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 3;
+}
+
+.tree-halo {
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #e3b36624,
+        #e3b3660a 45%,
+        transparent 72%
+    );
+
+    filter: blur(45px);
+}
+
+.christmas-tree {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    filter: drop-shadow(0 15px 35px #0006);
+
+    animation: treeAppear 1.2s ease both;
+}
+
+@keyframes treeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FLOATING STARS */
+
+.floating-star {
+    position: absolute;
+    z-index: 4;
+    color: var(--gold);
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.star-one {
+    top: 17%;
+    right: 46%;
+}
+
+.star-two {
+    top: 48%;
+    right: 4%;
+    font-size: 24px;
+}
+
+.star-three {
+    top: 68%;
+    right: 45%;
+    font-size: 13px;
+    animation-delay: 1s;
+}
+
+.star-four {
+    top: 25%;
+    right: 12%;
+    animation-delay: 2s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+        text-shadow: 0 0 15px var(--gold);
+    }
+}
+
+/* =========================================
+   HOMEPAGE FEATURES
+========================================= */
+
+.features {
+    position: relative;
+    z-index: 6;
+    padding: 30px 8% 65px;
+
+    border-top: 1px solid #ffffff0b;
+
+    background: linear-gradient(
+        transparent,
+        #030a12cc
+    );
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 27px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.feature-card {
+    position: relative;
+    text-align: left;
+
+    padding: 25px;
+    min-height: 170px;
+
+    color: var(--cream);
+    border: 1px solid #ffffff12;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff0b,
+        #ffffff03
+    );
+
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: #e9c58b66;
+    background: #e9c58b0c;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: #e9c58b18;
+
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.feature-number {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+
+    color: #ffffff30;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+}
+
+.feature-card h3 {
+    margin: 18px 0 8px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+    color: var(--gold-light);
+}
+
+.feature-card p {
+    max-width: 250px;
+    color: #9ba8b5;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.feature-arrow {
+    position: absolute;
+    right: 23px;
+    bottom: 20px;
+    color: var(--gold);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 25px 8%;
+    border-top: 1px solid #ffffff10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-brand {
+    color: var(--gold-light);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+}
+
+.footer-brand span {
+    color: var(--gold);
+}
+
+.footer p,
+.back-top {
+    color: #84909c;
+    font-size: 11px;
+}
+
+.back-top:hover {
+    color: var(--gold);
+}
+
+/* =========================================
+   TREE OF WISHES PAGE
+========================================= */
+
+.tree-page {
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 25px;
+
+    background:
+        radial-gradient(ellipse at 50% 48%, #16343b55, transparent 55%),
+        linear-gradient(135deg, #040d16, #091923 60%, #06111a);
+}
+
+/* TREE PAGE NAVBAR */
+
+.tree-navbar {
+    height: 76px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #ffffff12;
+    background: #040d17aa;
+    backdrop-filter: blur(12px);
+}
+
+.tree-navbar .brand {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.tree-navbar .brand span {
+    color: var(--gold);
+    margin: 0 5px;
+}
+
+.nav-caption {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.nav-link {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--gold);
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+/* TREE PAGE HEADING */
+
+.tree-heading {
+    text-align: center;
+    padding: 35px 15px 10px;
+    position: relative;
+    z-index: 5;
+}
+
+.tree-heading .eyebrow {
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.tree-heading h2,
+.modal h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(43px, 5vw, 65px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.tree-heading h2 em,
+.modal h2 em {
+    color: var(--gold-light);
+}
+
+.tree-heading > p:not(.eyebrow) {
+    margin-top: 8px;
+    color: #aab5c0;
+    font-size: 13px;
+}
+
+.wish-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 16px;
+    padding: 9px 17px;
+
+    color: var(--cream);
+    font-size: 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: #ffffff06;
+}
+
+.gold-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* =========================================
+   EMPTY TREE STAGE - TREE1.PNG
+========================================= */
+
+.tree-stage {
+    min-height: 560px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    padding: 15px 10px 0;
+}
+
+.tree-art {
+    position: relative;
+
+    width: min(90vw, 470px);
+    height: 525px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    isolation: isolate;
+    cursor: crosshair;
+}
+
+/* Tree glow */
+
+.wish-tree-halo {
+    position: absolute;
+    z-index: -1;
+
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        ellipse,
+        #e7bd7b20 0%,
+        #e7bd7b0a 45%,
+        transparent 72%
+    );
+
+    filter: blur(35px);
+}
+
+/* Actual empty tree */
+
+.wish-tree-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    user-select: none;
+    pointer-events: auto;
+
+    filter: drop-shadow(0 15px 30px #0006);
+}
+
+/* Instruction bubble */
+
+.tree-instruction {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+
+    padding: 10px 17px;
+
+    color: var(--gold-light);
+    background: #081722e8;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-size: 11px;
+    text-align: center;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* =========================================
+   TREE CONTROLS
+========================================= */
+
+.tree-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    position: relative;
+    z-index: 12;
+
+    padding: 5px 15px 25px;
+}
+
+.primary-button {
+    min-height: 46px;
+    border-radius: 3px;
+    padding: 13px 25px;
+
+    color: #17201c;
+    background: linear-gradient(135deg, #f4d49c, #dfb875);
+
+    border: 1px solid #ffe2a9;
+
+    font-weight: 700;
+    font-size: 13px;
+
+    box-shadow: 0 5px 20px #d6a85b22;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #d6a85b44;
+}
+
+.secondary-button {
+    min-height: 40px;
+    padding: 10px 20px;
+    font-size: 12px;
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    color: var(--gold-light);
+}
+
+.connection {
+    color: #8998a3;
+    font-size: 10px;
+}
+
+#hint {
+    color: var(--gold);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   MODALS
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 50% auto auto 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(92%, 470px);
+    max-height: 88vh;
+    overflow-y: auto;
+
+    padding: 35px;
+
+    color: var(--cream);
+    background: linear-gradient(145deg, #142634, #08141e);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: 0 25px 100px #000b;
+}
+
+.modal::backdrop {
+    background: #02070dcc;
+    backdrop-filter: blur(8px);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--gold-light);
+    background: #ffffff0b;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 20px;
+}
+
+.modal > .eyebrow {
+    margin-bottom: 12px;
+    justify-content: center;
+}
+
+.modal h2 {
+    font-size: 38px;
+    text-align: center;
+}
+
+.modal-subtitle {
+    margin: 10px 0 23px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* GIFT CHOICES */
+
+.gift-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.gift-options label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.gift-options input {
+    position: absolute;
+    opacity: 0;
+}
+
+.gift-options img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+
+    padding: 8px;
+
+    background: #ffffff08;
+    border: 1px solid #ffffff16;
+    border-radius: 12px;
+
+    transition: .2s;
+}
+
+.gift-options input:checked + img {
+    border-color: var(--gold);
+    background: #e9c58b18;
+    box-shadow: 0 0 18px #e9c58b33;
+}
+
+.field-label {
+    display: block;
+    margin: 15px 0 8px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.modal input:not([type="radio"]),
+.modal textarea {
+    display: block;
+    width: 100%;
+
+    padding: 13px 14px;
+
+    color: white;
+    background: #ffffff09;
+
+    border: 1px solid #ffffff1b;
+    border-radius: 8px;
+
+    outline: none;
+    font-size: 13px;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+    border-color: var(--gold);
+}
+
+.modal textarea {
+    resize: vertical;
+}
+
+.form-error {
+    min-height: 18px;
+    color: #ff8e8e;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* READ WISH */
+
+.read-modal {
+    text-align: center;
+}
+
+.read-gift {
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin: 20px auto;
+}
+
+.read-modal h2 {
+    font-size: 32px;
+}
+
+.read-message {
+    margin: 18px 0 25px;
+    color: #d5dce2;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SITE FOOTER
+========================================= */
+
+.site-footer {
+    position: relative;
+    z-index: 10;
+
+    padding: 17px;
+    text-align: center;
+
+    color: #84909c;
+    font-size: 10px;
+}
+
+.site-footer span {
+    color: #e56b72;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 900px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .tree-display {
+        right: -4%;
+        width: 53%;
+    }
+
+    .hero-copy {
+        width: 55%;
+    }
+}
+
+@media(max-width: 650px) {
+
+    .navbar {
+        height: auto;
+        padding: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-cta {
+        font-size: 11px;
+        padding: 11px 15px;
+    }
+
+    .hero {
+        min-height: 850px;
+        padding: 45px 20px 0;
+        align-items: flex-start;
+    }
+
+    .hero-copy {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-copy > .eyebrow {
+        justify-content: center;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .gold-divider {
+        margin: 23px auto;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .tree-display {
+        top: auto;
+        bottom: 0;
+        right: 5%;
+        width: 90%;
+        height: 390px;
+        opacity: .8;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        padding: 35px 20px 50px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    /* TREE PAGE MOBILE */
+
+    .tree-navbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .nav-caption {
+        display: none;
+    }
+
+    .tree-heading {
+        padding-top: 30px;
+    }
+
+    .tree-stage {
+        min-height: 440px;
+        padding-top: 0;
+    }
+
+    .tree-art {
+        width: min(94vw, 380px);
+        height: 425px;
+    }
+
+    .tree-actions {
+        padding-bottom: 30px;
+    }
+
+    .modal {
+        padding: 28px 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111c">
+  <meta name="description" content="Decorate the Tree of Wishes and share Christmas magic.">
+
+  <title>Decorate My Tree | Tree of Wishes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="main.css">
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="site">
+
+  <div id="snow" aria-hidden="true"></div>
+
+  <!-- HOMEPAGE -->
+
+  <div id="homePage">
+
+    <header class="navbar">
+
+      <a href="#" class="brand" id="homeLink">
+        <span class="brand-icon">♧</span>
+        <span>
+          Decorate <b>My Tree</b>
+          <small>THE TREE OF WISHES</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#homePage" class="active">Home</a>
+        <a href="#features">Wishes</a>
+        <a href="#features">Gallery</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <button class="nav-cta" id="navEnter">
+        ✧ Decorate Now
+      </button>
+
+    </header>
+
+    <main class="hero">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          <span></span>
+          A LITTLE MAGIC GOES A LONG WAY
+          <span></span>
+        </div>
+
+        <h1>
+          Make this<br>
+          Christmas<br>
+          <em>magical.</em>
+        </h1>
+
+        <div class="gold-divider">
+          <span></span> ✦ <span></span>
+        </div>
+
+        <p class="hero-description">
+          Every gift holds a story.<br>
+          Every wish deserves a place.<br>
+          Let's make something magical together.
+        </p>
+
+        <div class="hero-actions">
+
+          <button class="primary-btn" id="enterButton">
+            <span>♧</span>
+            Decorate the Tree
+            <span class="arrow">→</span>
+          </button>
+
+          <a href="#features" class="secondary-btn">
+            <span>♡</span> Explore Wishes
+          </a>
+
+        </div>
+
+        <div class="hero-note">
+          <span class="note-star">✦</span>
+          A little corner of Christmas magic
+        </div>
+
+      </div>
+
+      <!-- DECORATED TREE: TREE2 -->
+
+      <div class="tree-display">
+
+        <div class="tree-halo"></div>
+
+        <img
+          src="tree2.png"
+          alt="Decorated Christmas tree"
+          class="christmas-tree"
+        >
+
+      </div>
+
+      <div class="floating-star star-one">✦</div>
+      <div class="floating-star star-two">✧</div>
+      <div class="floating-star star-three">✦</div>
+      <div class="floating-star star-four">✧</div>
+
+    </main>
+
+    <!-- FEATURES -->
+
+    <section class="features" id="features">
+
+      <div class="section-heading">
+        THE MAGIC BEGINS WITH YOU
+      </div>
+
+      <div class="feature-grid">
+
+        <button class="feature-card" id="featureGift">
+          <div class="feature-icon">♧</div>
+          <div class="feature-number">01</div>
+          <h3>Choose a Gift</h3>
+          <p>Pick a beautiful gift and give your tree some personality.</p>
+          <span class="feature-arrow">↗</span>
+        </button>
+
+        <button class="feature-card" id="featureWish">
+          <div class="feature-icon">✎</div>
+          <div class="feature-number">02</div>
+          <h3>Share a Wish</h3>
+          <p>Write something special and let your wishes shine.</p>
+          <span class="feature-arrow">↗</span>
+        </button>
+
+        <button class="feature-card" id="featureTree">
+          <div class="feature-icon">♧</div>
+          <div class="feature-number">03</div>
+          <h3>Watch It Grow</h3>
+          <p>See your gift and wish become part of the Christmas tree.</p>
+          <span class="feature-arrow">↗</span>
+        </button>
+
+      </div>
+
+    </section>
+
+    <footer class="footer" id="about">
+      <div class="footer-brand">Decorate My Tree <span>✦</span></div>
+      <p>Made with a little Christmas magic.</p>
+      <a href="#homePage" class="back-top">Back to top ↑</a>
+    </footer>
+
+  </div>
+
+
+  <!-- TREE OF WISHES PAGE -->
+
+  <main id="treePage" class="page tree-page" hidden>
+
+    <header class="tree-navbar">
+
+      <a href="#" class="brand" id="backHome">
+        T<span>✦</span>W
+      </a>
+
+      <span class="nav-caption">A LITTLE CHRISTMAS MAGIC</span>
+
+      <button class="nav-link" id="backHomeButton">
+        ← Back to Home
+      </button>
+
+    </header>
+
+    <section class="tree-heading">
+
+      <p class="eyebrow">✦ THE CHRISTMAS COLLECTION ✦</p>
+
+      <h2>Tree of <em>Wishes</em></h2>
+
+      <p>Every gift carries a little piece of someone's heart.</p>
+
+      <div class="wish-counter">
+        <span class="gold-dot"></span>
+        <strong id="count">0</strong> wishes shared
+      </div>
+
+    </section>
+
+    <!-- EMPTY TREE: TREE1 -->
+
+    <section class="tree-stage">
+
+      <div class="tree-art" id="tree">
+
+        <div class="tree-halo wish-tree-halo"></div>
+
+        <img
+          src="tree1.png"
+          alt="Empty Christmas tree ready for wishes"
+          class="wish-tree-image"
+          draggable="false"
+        >
+
+        <div class="tree-instruction" id="treeInstruction">
+          Choose a spot on the tree to leave your gift
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="tree-actions">
+
+      <button class="primary-button" id="hangButton">
+        <span>Leave a gift</span>
+        <span>✦</span>
+      </button>
+
+      <button
+        class="secondary-button"
+        id="cancelButton"
+        hidden
+      >
+        Cancel
+      </button>
+
+      <p id="hint" hidden>
+        Click anywhere on the tree to choose a spot.
+      </p>
+
+      <p class="connection" id="connectionStatus">
+        Connecting...
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- WRITE A WISH MODAL -->
+
+  <dialog id="writeBox" class="modal">
+
+    <button class="modal-close" id="formX" aria-label="Close">×</button>
+
+    <p class="eyebrow">A GIFT FROM THE HEART</p>
+
+    <h2>Leave a little <em>magic.</em></h2>
+
+    <p class="modal-subtitle">
+      Choose a gift and share a wish with the world.
+    </p>
+
+    <form id="form">
+
+      <div class="gift-options">
+
+        <label>
+          <input type="radio" name="gift" value="gift1.png" required>
+          <img src="gift1.png" alt="Gift one">
+        </label>
+
+        <label>
+          <input type="radio" name="gift" value="gift2.png">
+          <img src="gift2.png" alt="Gift two">
+        </label>
+
+        <label>
+          <input type="radio" name="gift" value="gift3.png">
+          <img src="gift3.png" alt="Gift three">
+        </label>
+
+        <label>
+          <input type="radio" name="gift" value="gift4.png">
+          <img src="gift4.png" alt="Gift four">
+        </label>
+
+      </div>
+
+      <label class="field-label" for="nameInput">YOUR NAME</label>
+
+      <input
+        id="nameInput"
+        maxlength="30"
+        placeholder="How should we call you?"
+        required
+      >
+
+      <label class="field-label" for="messageInput">YOUR WISH</label>
+
+      <textarea
+        id="messageInput"
+        maxlength="200"
+        rows="3"
+        placeholder="Write something kind..."
+        required
+      ></textarea>
+
+      <p class="form-error" id="formError"></p>
+
+      <div class="modal-actions">
+
+        <button type="button" class="secondary-button" id="formCancel">
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-button">
+          Place my gift ✦
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- READ A WISH MODAL -->
+
+  <dialog id="readBox" class="modal read-modal">
+
+    <button class="modal-close" id="closeButton" aria-label="Close">×</button>
+
+    <p class="eyebrow">A MESSAGE FROM THE TREE</p>
+
+    <img id="readGift" class="read-gift" alt="Gift">
+
+    <h2 id="readName">A wish from someone</h2>
+
+    <p id="readMessage" class="read-message"></p>
+
+    <button class="primary-button" id="readClose">
+      Beautiful ✦
+    </button>
+
+  </dialog>
+
+  <footer class="site-footer">
+    Made with <span>♥</span> and a little Christmas magic.
+  </footer>
+
+</div>
+
+</body>
+</html>
